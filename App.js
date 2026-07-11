@@ -382,16 +382,65 @@ async function main() {
 //     }
 //   })
 
-await Student.findOneAndUpdate(
-  { 
-    name: "Shyam", 
-    "cart.product": "Keyboard" 
-  },
-  { 
-    $set: { "cart.$.qty": 3 } 
-  },
-);
+// await Student.findOneAndUpdate(
+//   { 
+//     name: "Shyam", 
+//     "cart.product": "Keyboard" 
+//   },
+//   { 
+//     $set: { "cart.$.qty": 3 } 
+//   },
+// );
 
+
+// 
+// const result=await Student.aggregate(
+//   [
+//     // Stage 1.Find out user whose location is noida?
+//     {
+//       $match:{
+//         city:"Noida"
+//       }
+//     },
+//     // . $project->field ki value ko select krne ke liye
+//     {
+//       $project:{
+//         name:1,
+//         age:1,
+//         _id:0
+//       }
+//     },
+//     // Stage 3. sort on the basis of any parameter $sort method ->1->Assending order->2->descending
+//     {
+//       $sort:{
+//         age:1
+//       }
+//     },
+//     {
+//       //stage 4:->Limit the Users $limit0
+//       $limit:3
+//     },
+//     {
+//       // stage5:->$skip
+//       $skip:2
+//     }
+//   ]
+// )
+// console.log(result);
+
+
+
+
+ const result=await Student.aggregate(
+  [
+    {
+      $limit:10
+    },
+    {
+      $sort:1
+    },
+    
+  ])
 
 
 
